@@ -27,3 +27,6 @@ pnpm-debug.log*
 .idea/
 .DS_Store
 Thumbs.db
+
+# Raw client upload dump (curated assets live in public/images & public/media)
+pics/

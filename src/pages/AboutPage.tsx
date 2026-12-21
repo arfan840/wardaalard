@@ -9,18 +9,18 @@ export function AboutPage() {
   return (
     <>
       <SeoHead
-        title="About Us | Food Storage Company UAE"
-        description="Learn about Warda Al Ard Trading LLC, our mission, vision, core values, and commitment to organized, quality-focused food storage operations in the UAE."
+        title="About Us | Foodstuff Distributor & Trading Company UAE"
+        description="Learn about Warda Al Ard Trading LLC, our mission, vision, core values, and commitment to reliable wholesale foodstuff distribution in the UAE."
         path="/about"
       />
 
       <PageHero
         eyebrow="About Us"
-        title="Dependable Stewardship for Essential Food Commodities"
-        description="Warda Al Ard Trading LLC is dedicated to professional, organized food storage and warehousing services designed to support commercial businesses in the United Arab Emirates."
+        title="Connecting Reliable Suppliers With Commercial Buyers"
+        description="Warda Al Ard Trading LLC is a wholesale foodstuff trading and distribution company focused on consistent supply, transparent communication, and long-term trade relationships in the UAE."
         image="/images/about-corporate.jpg"
-        imageAlt="Modern food warehousing facility exterior in the UAE (illustrative image)"
-        imageCaption="Photography is illustrative of commercial food warehousing environments."
+        imageAlt="Contemporary commercial food distribution facility exterior (illustrative image)"
+        imageCaption="Exterior architecture imagery is illustrative of commercial trading hubs."
       />
 
       {/* Company Overview & Who We Are */}
@@ -36,21 +36,22 @@ export function AboutPage() {
               </h2>
               <div className="mt-6 space-y-4 text-base leading-relaxed text-[#525B58]">
                 <p>
-                  Warda Al Ard Trading LLC operates in the food storage and warehousing sector
-                  in the United Arab Emirates. Rather than acting as a retail grocery or
-                  consumer storefront, our business focuses on supporting commercial food
-                  storage requirements through orderly, quality-conscious practices.
+                  Warda Al Ard Trading LLC operates in wholesale foodstuff trading and
+                  distribution in the United Arab Emirates. Rather than running a retail
+                  grocery checkout, our team serves commercial buyers, supermarkets,
+                  wholesalers, catering suppliers, and regional trade partners.
                 </p>
                 <p>
-                  We believe trustworthy warehousing starts with honest communication:
-                  understanding each business&apos;s commodity type, packaging format, and
-                  storage environment needs before confirming suitability and availability.
+                  Our active product focus features fast-moving staples including bulk 5 kg
+                  cartons of Emirati and premium dates, concentrated tomato paste in tin and
+                  glass-jar formats, and durum wheat pasta &amp; spaghetti—alongside enquiries
+                  for meat, rice, flour, sugar, cooking oil, milk &amp; dairy, and
+                  non-alcoholic beverages.
                 </p>
                 <p>
-                  Whether partners are enquiring about dry food staples such as rice, flour,
-                  sugar, cooking oil, and non-alcoholic beverages, or asking about
-                  temperature-controlled options for meat and dairy products, we handle every
-                  discussion with clarity and professionalism.
+                  Every trade enquiry is handled honestly: we confirm exact brand options,
+                  pack sizes, batch shelf life, MOQ, cold-chain requirements (where
+                  applicable), and delivery scheduling directly before any commitment.
                 </p>
               </div>
             </Reveal>
@@ -58,17 +59,17 @@ export function AboutPage() {
             <Reveal delay={100} className="lg:col-span-5">
               <div className="overflow-hidden rounded-sm border border-[#173F32]/10 bg-[#F7F5EE] p-3 shadow-sm">
                 <img
-                  src="/images/quality-inspection.jpg"
-                  alt="Warehouse coordinator reviewing inventory in a clean food storage aisle (illustrative image)"
+                  src="/images/prod-dates-packed.jpg"
+                  alt="Neatly packed bulk dates in a food-grade lined wholesale carton"
                   className="aspect-[4/3] w-full rounded-sm object-cover"
                   loading="lazy"
                 />
                 <div className="p-4">
                   <p className="font-serif text-xl font-semibold text-[#173F32]">
-                    &ldquo;Preserving Quality. Protecting Food. Building Trust.&rdquo;
+                    &ldquo;Sourcing Quality. Supplying Food. Building Trust.&rdquo;
                   </p>
                   <p className="mt-1.5 text-xs text-[#525B58]">
-                    Warda Al Ard Trading LLC · Illustrative imagery
+                    Warda Al Ard Trading LLC · Actual wholesale dates carton photography
                   </p>
                 </div>
               </div>
@@ -91,12 +92,12 @@ export function AboutPage() {
                   Our Mission
                 </span>
                 <h2 className="mt-2 font-serif text-3xl font-semibold text-[#173F32]">
-                  Purposeful Food Storage
+                  Dependable Wholesale Supply
                 </h2>
                 <p className="mt-4 text-base leading-relaxed text-[#525B58]">
-                  &ldquo;To provide dependable food storage solutions through responsible
-                  storage practices, organized operations and a commitment to maintaining
-                  product quality.&rdquo;
+                  &ldquo;To supply commercial buyers with dependable foodstuff products
+                  through responsible sourcing, organized warehousing, attentive handling, and
+                  transparent wholesale service.&rdquo;
                 </p>
               </div>
             </Reveal>
@@ -110,12 +111,12 @@ export function AboutPage() {
                   Our Vision
                 </span>
                 <h2 className="mt-2 font-serif text-3xl font-semibold text-white">
-                  A Trusted Industry Name
+                  A Trusted Distribution Partner
                 </h2>
                 <p className="mt-4 text-base leading-relaxed text-[#F7F5EE]/85">
-                  &ldquo;To establish Warda Al Ard Trading LLC as a trusted name in the food
-                  storage industry through reliability, professionalism and long-term business
-                  relationships.&rdquo;
+                  &ldquo;To establish Warda Al Ard Trading LLC as a trusted foodstuff
+                  distribution partner in the UAE and wider region through reliability,
+                  product integrity, and long-term business relationships.&rdquo;
                 </p>
               </div>
             </Reveal>
@@ -131,7 +132,7 @@ export function AboutPage() {
               Our Core Values
             </span>
             <h2 className="mt-3 font-serif text-3xl font-semibold text-[#173F32] sm:text-4xl">
-              Principles That Guide Our Work
+              Principles That Guide Our Trade
             </h2>
           </Reveal>
 
@@ -155,7 +156,7 @@ export function AboutPage() {
         </div>
       </section>
 
-      {/* Commitment to Quality & Storage Philosophy */}
+      {/* Quality & Distribution Philosophy */}
       <section className="border-t border-[#173F32]/10 bg-[#F7F5EE] py-20 lg:py-28">
         <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
           <div className="grid gap-10 lg:grid-cols-2 lg:gap-16">
@@ -163,14 +164,13 @@ export function AboutPage() {
               <div className="flex h-full flex-col rounded-sm border border-[#173F32]/10 bg-white p-8 sm:p-10">
                 <ShieldCheck className="h-7 w-7 text-[#61966A]" strokeWidth={1.7} />
                 <h2 className="mt-5 font-serif text-3xl font-semibold text-[#173F32]">
-                  Our Commitment to Quality
+                  Commitment to Product Care
                 </h2>
                 <p className="mt-4 text-sm leading-relaxed text-[#525B58] sm:text-base">
-                  Food storage carries a clear responsibility. We prioritize clean warehouse
-                  upkeep, careful product handling, and logical pallet organization to help
-                  protect incoming and stored goods. Where specialized certifications,
-                  temperature controls, or regulatory approvals are required for a specific
-                  product, we verify and confirm exact details with our clients transparently.
+                  From food-grade liners inside bulk date cartons to sealed tomato paste
+                  tins and clearly dated pasta packs, we emphasize packaging integrity and
+                  hygienic handling. Any product-specific compliance documents, lab reports,
+                  or Halal certificates are verified and shared directly per consignment.
                 </p>
               </div>
             </Reveal>
@@ -179,14 +179,13 @@ export function AboutPage() {
               <div className="flex h-full flex-col rounded-sm border border-[#173F32]/10 bg-white p-8 sm:p-10">
                 <Compass className="h-7 w-7 text-[#C5A56A]" strokeWidth={1.7} />
                 <h2 className="mt-5 font-serif text-3xl font-semibold text-[#173F32]">
-                  Our Storage Philosophy
+                  Sourcing &amp; Supply Philosophy
                 </h2>
                 <p className="mt-4 text-sm leading-relaxed text-[#525B58] sm:text-base">
-                  Good warehousing is quiet discipline: every pallet in its place, every
-                  commodity matched to an appropriate environment, every aisle clear and
-                  clean. By treating storage fundamentals with consistent care, Warda Al Ard
-                  Trading LLC aims to give commercial businesses dependable support for their
-                  food supply operations.
+                  Good distribution is consistency: matching commercial buyers with practical
+                  pack formats, keeping dry and chilled lines clearly separated, and
+                  communicating realistic timelines without overpromising. That discipline
+                  keeps repeat orders smooth for everyone involved.
                 </p>
               </div>
             </Reveal>
@@ -194,10 +193,7 @@ export function AboutPage() {
         </div>
       </section>
 
-      <CtaBanner
-        headline="Ready to Discuss Your Food Storage Needs?"
-        description="Speak with Warda Al Ard Trading LLC to verify current availability and explore suitable storage options."
-      />
+      <CtaBanner />
     </>
   );
 }

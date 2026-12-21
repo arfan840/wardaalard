@@ -7,7 +7,7 @@ export function buildWhatsAppUrl(message?: string): string {
 }
 
 export function buildCategoryWhatsAppMessage(categoryName: string): string {
-  return `Hello Warda Al Ard Trading LLC, I would like to enquire about your ${categoryName} options, availability, and warehousing terms. Please share more information.`;
+  return `Hello Warda Al Ard Trading LLC, I would like to enquire about wholesale supply and availability for ${categoryName}. Please share packaging details, MOQ, and pricing.`;
 }
 
 export function buildEnquirySummaryText(data: {
@@ -15,7 +15,7 @@ export function buildEnquirySummaryText(data: {
   companyName: string;
   email: string;
   phone: string;
-  storageRequirement: string;
+  enquiryType: string;
   productCategory: string;
   estimatedQuantity: string;
   message: string;
@@ -23,14 +23,14 @@ export function buildEnquirySummaryText(data: {
   return [
     'Hello Warda Al Ard Trading LLC,',
     '',
-    'I would like to submit a food storage enquiry:',
+    'I would like to submit a wholesale distribution enquiry:',
     `Name: ${data.fullName}`,
     `Company: ${data.companyName}`,
     `Email: ${data.email}`,
     `Phone: ${data.phone}`,
-    `Storage Requirement: ${data.storageRequirement}`,
+    `Enquiry Type: ${data.enquiryType}`,
     `Product Category: ${data.productCategory}`,
-    `Estimated Storage Quantity: ${data.estimatedQuantity || 'Not specified'}`,
+    `Estimated Order Quantity: ${data.estimatedQuantity || 'Not specified'}`,
     '',
     'Message:',
     data.message,

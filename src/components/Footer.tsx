@@ -1,6 +1,6 @@
 import { Link } from 'react-router-dom';
 import { Mail, MapPin, MessageCircle, Phone } from 'lucide-react';
-import { navLinks, storageCategories } from '../data/content';
+import { navLinks, productCategories } from '../data/content';
 import { siteConfig } from '../config/site';
 import { buildWhatsAppUrl } from '../utils/whatsapp';
 import { Logo } from './Logo';
@@ -25,11 +25,11 @@ export function Footer() {
               <Logo variant="light" />
             </Link>
             <p className="mt-5 max-w-sm text-sm leading-relaxed text-[#F7F5EE]/78">
-              {siteConfig.tagline} Supporting commercial businesses in the United Arab Emirates
-              with organized, quality-conscious food storage and warehousing enquiries.
+              {siteConfig.tagline} Supporting commercial buyers, supermarkets, and trading
+              partners across the United Arab Emirates with wholesale foodstuff distribution.
             </p>
             <p className="mt-3 text-xs uppercase tracking-[0.14em] text-[#C5A56A]">
-              Food Storage &amp; Warehousing — UAE
+              Foodstuff Trading &amp; Distribution — UAE
             </p>
 
             <a
@@ -62,16 +62,16 @@ export function Footer() {
             </ul>
           </div>
 
-          {/* Storage Categories */}
+          {/* Products */}
           <div className="lg:col-span-3">
             <h3 className="font-sans text-xs font-semibold uppercase tracking-[0.18em] text-[#C5A56A]">
-              Storage Categories
+              Product Categories
             </h3>
-            <ul className="mt-5 space-y-2.5 text-sm">
-              {storageCategories.map((cat) => (
+            <ul className="mt-5 space-y-2 text-sm">
+              {productCategories.slice(0, 7).map((cat) => (
                 <li key={cat.id}>
                   <Link
-                    to={`/storage-solutions#${cat.slug}`}
+                    to={`/products#${cat.slug}`}
                     className="text-[#F7F5EE]/80 transition-colors hover:text-[#DFC99A]"
                   >
                     {cat.title}
@@ -140,7 +140,7 @@ export function Footer() {
         <div className="mt-14 flex flex-col items-start justify-between gap-4 border-t border-[#F7F5EE]/12 pt-7 text-xs text-[#F7F5EE]/62 sm:flex-row sm:items-center">
           <p>© 2026 Warda Al Ard Trading LLC. All Rights Reserved.</p>
           <p>
-            Commercial food storage &amp; warehousing enquiries — imagery is illustrative.
+            Wholesale foodstuff trading &amp; distribution · Commercial B2B enquiries only.
           </p>
         </div>
       </div>

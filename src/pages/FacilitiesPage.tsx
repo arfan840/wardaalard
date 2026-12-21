@@ -1,61 +1,62 @@
-import { Building2, ClipboardList, Info, Layers, ShieldCheck, Truck } from 'lucide-react';
+import { Building2, ClipboardList, Globe2, Info, Play, ShieldCheck, Truck } from 'lucide-react';
 import { SeoHead } from '../components/SeoHead';
 import { PageHero } from '../components/PageHero';
 import { Reveal } from '../components/Reveal';
 import { CtaBanner } from '../components/CtaBanner';
+import { operationVideos } from '../data/content';
 
-const facilitySections = [
+const distributionPillars = [
   {
-    title: 'Storage Infrastructure',
-    icon: Building2,
-    text: 'Commercial food storage relies on sturdy, clean indoor structures, level flooring, clear access lanes, and properly arranged racking or pallet zones. Specific facility dimensions, site locations, and capacities are shared directly upon verified enquiry.',
+    title: 'Product Sourcing & Selection',
+    icon: Globe2,
+    text: 'Identifying dependable producers and suppliers across core food lines—including bulk dates, concentrated tomato paste, and durum wheat pasta—aligned with commercial buyer demand.',
   },
   {
-    title: 'Warehouse Organization',
-    icon: Layers,
-    text: 'Structured zoning helps keep rice, flour, sugar, oils, and beverages separated and easy to locate. Clear aisle widths allow orderly movement of pallets while reducing the likelihood of accidental contact or damaged packaging.',
-  },
-  {
-    title: 'Food Handling Practices',
-    icon: Truck,
-    text: 'Careful loading, pallet placement, and shrink-wrap stabilization help protect sacks, cartons, and drums throughout handling. We encourage practical, attentive handling standards suited to commercial food goods.',
-  },
-  {
-    title: 'Storage Environment',
+    title: 'Hygienic Packing & Palletizing',
     icon: ClipboardList,
-    text: 'Keeping storage spaces clean, sheltered from direct sun exposure, and well-ordered helps preserve outer packaging and product condition. Any specialized environmental requirement such as cooling or freezing is assessed and confirmed individually.',
+    text: 'Attention to food-grade poly-liners, neat carton stacking, stable shrink-wrapping, and legible batch/date labeling helps protect stock before dispatch.',
   },
   {
-    title: 'Quality Commitment',
+    title: 'Warehousing & Staging',
+    icon: Building2,
+    text: 'Dry ambient goods are stored cleanly indoors away from direct sunlight. Specific facility locations and pallet capacities are confirmed directly upon commercial enquiry.',
+  },
+  {
+    title: 'Wholesale Order Fulfillment',
+    icon: Truck,
+    text: 'Coordinating carton-level, mixed-pallet, or bulk container orders with clear pre-loading checks and timely communication with buyers.',
+  },
+  {
+    title: 'Cold-Chain Verification',
     icon: ShieldCheck,
-    text: 'Our approach emphasizes housekeeping discipline, visual packaging awareness, and transparent communication with every partner so goods are looked after responsibly during their time in storage.',
+    text: 'For temperature-sensitive enquiries such as meat and chilled dairy, dedicated refrigerated or frozen handling arrangements are confirmed per order before dispatch.',
   },
 ];
 
-const galleryItems = [
+const realGallery = [
   {
-    src: '/images/facilities-interior.jpg',
-    title: 'Organized High-Bay Storage Aisles',
-    caption: 'Illustrative stock imagery showing structured commercial pallet racking and loading bays.',
-    alt: 'Wide modern food warehouse aisle with symmetrical pallet racks and safety markings (illustrative image)',
+    src: '/images/prod-dates-packed.jpg',
+    title: 'Row-Packed Bulk Dates Carton',
+    caption: 'Actual product photo — food-grade poly-lined 5 kg wholesale dates carton.',
+    alt: 'Hand-packed glossy dark dates inside lined wholesale carton',
   },
   {
-    src: '/images/facilities-handling.jpg',
-    title: 'Pallet Handling & Movement',
-    caption: 'Illustrative image representing clean indoor pallet handling practices.',
-    alt: 'Electric reach forklift near neatly shrink-wrapped food pallets in a clean aisle (illustrative image)',
+    src: '/images/prod-dates-emirati.jpg',
+    title: 'Natural Emirati Dates Stock',
+    caption: 'Actual product photo — stacked 5 kg Natural Emirati Dates bulk cartons.',
+    alt: 'Stacked 5 kg cartons of Saad Al Foah Natural Emirati Dates',
   },
   {
-    src: '/images/about-corporate.jpg',
-    title: 'Commercial Facility Architecture',
-    caption: 'Illustrative exterior imagery — not a photograph of a specific named site.',
-    alt: 'Contemporary minimalist commercial warehousing building exterior (illustrative image)',
+    src: '/images/prod-tomato-paste.jpg',
+    title: 'Tomato Paste Tin & Glass Formats',
+    caption: 'Actual product photo — Nansa concentrated tomato paste packaging.',
+    alt: 'Nansa tomato paste in tin can and glass jar formats',
   },
   {
-    src: '/images/quality-inspection.jpg',
-    title: 'Quality-Minded Walkthroughs',
-    caption: 'Illustrative image highlighting attentive inventory and packaging review.',
-    alt: 'Warehouse coordinator reviewing clipboard near organized food pallets (illustrative image)',
+    src: '/images/prod-pasta-uae.jpg',
+    title: 'Shelf-Ready Pasta Cartons',
+    caption: 'Actual product photo — UAE-made spaghetti packs inside master box.',
+    alt: 'UAE-produced Angelina Pasta Bella spaghetti packs in wholesale box',
   },
 ];
 
@@ -63,102 +64,48 @@ export function FacilitiesPage() {
   return (
     <>
       <SeoHead
-        title="Facilities | Commercial Food Warehouse UAE"
-        description="Explore the warehousing approach, organization principles, and food handling environment promoted by Warda Al Ard Trading LLC. Imagery is illustrative."
-        path="/facilities"
+        title="Distribution & Operations | Wholesale Food Supply UAE"
+        description="See how Warda Al Ard Trading LLC manages wholesale foodstuff sourcing, packing, warehousing, and distribution across the UAE, featuring real packing & canning footage."
+        path="/distribution"
       />
 
       <PageHero
-        eyebrow="Facilities"
-        title="Modern Warehousing Approach & Storage Environment"
-        description="Discover how structured infrastructure, clean aisles, and attentive food handling practices guide our approach to commercial food storage."
+        eyebrow="Distribution & Operations"
+        title="From Sourcing & Packing to Wholesale Delivery"
+        description="An inside look at the packing, canning, handling, and logistics workflow supporting our foodstuff distribution across the United Arab Emirates."
         image="/images/facilities-interior.jpg"
-        imageAlt="Modern food warehousing aisles and indoor loading bay area (illustrative image)"
-        imageCaption="Note: All facility photographs on this page are illustrative stock imagery."
+        imageAlt="Modern food distribution warehouse aisle (illustrative image)"
+        imageCaption="Note: Product photos and videos on this page are real supply-chain media; warehouse architecture shots are illustrative."
       />
 
-      {/* Illustrative Notice Banner */}
+      {/* Transparency Strip */}
       <section className="border-b border-[#173F32]/10 bg-[#EBF2EC]/70 py-4">
         <div className="mx-auto flex max-w-7xl items-start gap-3 px-4 text-xs leading-relaxed text-[#173F32] sm:items-center sm:px-6 lg:px-8">
           <Info className="mt-0.5 h-4 w-4 shrink-0 sm:mt-0" />
           <p>
-            <strong>Transparency Note:</strong> Because actual company facility photographs
-            and verified site specifications are shared directly with enquiring partners, the
-            visuals below are <em>illustrative imagery</em> representing modern commercial
-            food warehousing standards — not fictional depictions of confirmed company premises.
+            <strong>Media Note:</strong> Dates packing, tomato paste canning videos, and
+            product carton photos are real supplier/product media. Wide warehouse architecture
+            images are <em>illustrative</em>; exact warehouse locations are shared directly
+            during trade enquiries.
           </p>
         </div>
       </section>
 
-      {/* Feature Showcase */}
-      <section className="bg-white py-20 lg:py-28">
-        <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
-          <div className="grid items-center gap-12 lg:grid-cols-12">
-            <Reveal className="lg:col-span-7">
-              <div className="overflow-hidden rounded-sm bg-[#ECE8DB] shadow-[0_20px_50px_rgba(23,63,50,0.1)]">
-                <img
-                  src="/images/facilities-handling.jpg"
-                  alt="Electric reach forklift operating near neatly wrapped commercial food pallets (illustrative image)"
-                  className="aspect-[16/10] w-full object-cover"
-                  loading="lazy"
-                />
-              </div>
-              <p className="mt-2.5 text-xs italic text-[#525B58]/80">
-                Illustrative warehousing photography showing organized palletized handling.
-              </p>
-            </Reveal>
-
-            <Reveal delay={100} className="lg:col-span-5">
-              <span className="text-[0.72rem] font-semibold uppercase tracking-[0.22em] text-[#61966A]">
-                Structured Operations
-              </span>
-              <h2 className="mt-3 font-serif text-3xl font-semibold text-[#173F32] sm:text-4xl">
-                Designed Around Order &amp; Cleanliness
-              </h2>
-              <p className="mt-5 text-base leading-relaxed text-[#525B58]">
-                A dependable food storage environment begins with discipline: elevated
-                pallets, clearly defined storage aisles, careful movement of goods, and
-                consistent cleanliness. We prioritize these fundamentals so commercial
-                clients can discuss their storage requirements with confidence.
-              </p>
-              <div className="mt-7 grid grid-cols-2 gap-4 border-t border-[#173F32]/10 pt-6">
-                <div>
-                  <p className="font-serif text-xl font-semibold text-[#173F32]">
-                    Site Location
-                  </p>
-                  <p className="mt-1 text-xs text-[#525B58]">
-                    Confirmed directly upon commercial enquiry
-                  </p>
-                </div>
-                <div>
-                  <p className="font-serif text-xl font-semibold text-[#173F32]">
-                    Storage Capacity
-                  </p>
-                  <p className="mt-1 text-xs text-[#525B58]">
-                    Verified based on current availability
-                  </p>
-                </div>
-              </div>
-            </Reveal>
-          </div>
-        </div>
-      </section>
-
-      {/* Five Pillars */}
+      {/* Distribution Pillars */}
       <section className="relative bg-[#F7F5EE] py-20 lg:py-24">
         <div className="bg-subtle-grid-dark pointer-events-none absolute inset-0" />
         <div className="relative mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
           <Reveal className="max-w-2xl">
             <span className="text-[0.72rem] font-semibold uppercase tracking-[0.22em] text-[#61966A]">
-              Core Facility Focus
+              How We Operate
             </span>
             <h2 className="mt-3 font-serif text-3xl font-semibold text-[#173F32] sm:text-4xl">
-              Key Pillars of Food Storage Operations
+              End-to-End Distribution Focus
             </h2>
           </Reveal>
 
           <div className="mt-12 grid gap-6 md:grid-cols-2 lg:grid-cols-3">
-            {facilitySections.map((sec, idx) => {
+            {distributionPillars.map((sec, idx) => {
               const Icon = sec.icon;
               return (
                 <Reveal
@@ -182,25 +129,68 @@ export function FacilitiesPage() {
         </div>
       </section>
 
-      {/* Visual Gallery */}
+      {/* Videos Section */}
+      <section className="bg-[#173F32] py-20 text-[#F7F5EE] lg:py-24">
+        <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
+          <Reveal className="max-w-2xl">
+            <span className="text-[0.72rem] font-semibold uppercase tracking-[0.22em] text-[#DFC99A]">
+              Operations Video Reel
+            </span>
+            <h2 className="mt-2 font-serif text-3xl font-semibold text-white sm:text-4xl">
+              Bulk Packing &amp; Production Line Footage
+            </h2>
+          </Reveal>
+
+          <div className="mt-10 grid gap-8 md:grid-cols-2">
+            {operationVideos.map((vid) => (
+              <div
+                key={vid.id}
+                className="overflow-hidden rounded-sm border border-[#C5A56A]/25 bg-[#102D24]"
+              >
+                <video
+                  src={vid.src}
+                  poster={vid.poster}
+                  controls
+                  playsInline
+                  preload="metadata"
+                  className="aspect-[16/10] w-full bg-black object-cover"
+                />
+                <div className="p-6">
+                  <div className="inline-flex items-center gap-2 text-[0.68rem] font-semibold uppercase tracking-[0.16em] text-[#DFC99A]">
+                    <Play className="h-3 w-3 fill-current" />
+                    {vid.tag}
+                  </div>
+                  <h3 className="mt-2 font-serif text-2xl font-semibold text-white">
+                    {vid.title}
+                  </h3>
+                  <p className="mt-2 text-sm text-[#F7F5EE]/75">{vid.description}</p>
+                </div>
+              </div>
+            ))}
+          </div>
+        </div>
+      </section>
+
+      {/* Real Product Photo Gallery */}
       <section className="bg-white py-20 lg:py-28">
         <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
           <Reveal className="flex flex-col justify-between gap-4 sm:flex-row sm:items-end">
             <div>
               <span className="text-[0.72rem] font-semibold uppercase tracking-[0.22em] text-[#61966A]">
-                Illustrative Gallery
+                Real Media Showcase
               </span>
               <h2 className="mt-2 font-serif text-3xl font-semibold text-[#173F32] sm:text-4xl">
-                Warehousing Environment Visuals
+                Product &amp; Carton Gallery
               </h2>
             </div>
             <p className="max-w-sm text-xs text-[#525B58]">
-              Illustrative photography reflecting organized commercial food storage practices.
+              Real photos illustrating the packaging, grade, and trade presentation of our
+              active product lines.
             </p>
           </Reveal>
 
           <div className="mt-10 grid gap-6 md:grid-cols-2">
-            {galleryItems.map((item, idx) => (
+            {realGallery.map((item, idx) => (
               <Reveal key={item.title} delay={idx * 70}>
                 <figure className="overflow-hidden rounded-sm border border-[#173F32]/10 bg-[#F7F5EE]">
                   <div className="overflow-hidden bg-[#ECE8DB]">
@@ -225,8 +215,8 @@ export function FacilitiesPage() {
       </section>
 
       <CtaBanner
-        headline="Would You Like Verified Facility Details?"
-        description="Contact our team to discuss warehouse location, space availability, and scheduling options directly."
+        headline="Interested in Bulk Distribution or Container Orders?"
+        description="Speak with Warda Al Ard Trading LLC to discuss lead times, loading schedules, and wholesale terms."
       />
     </>
   );

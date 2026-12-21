@@ -32,11 +32,11 @@ export function NotFoundPage() {
               Back to Home
             </Link>
             <Link
-              to="/storage-solutions"
+              to="/products"
               className="inline-flex items-center justify-center gap-2 rounded-sm border border-[#173F32]/25 bg-white px-6 py-3.5 text-xs font-semibold uppercase tracking-[0.15em] text-[#173F32] transition-colors hover:bg-[#EBF2EC]"
             >
               <ArrowLeft className="h-4 w-4" />
-              Storage Solutions
+              View Products
             </Link>
           </div>
         </div>

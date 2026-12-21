@@ -1,4 +1,4 @@
-import { BrowserRouter, Route, Routes } from 'react-router-dom';
+import { BrowserRouter, Navigate, Route, Routes } from 'react-router-dom';
 import { Layout } from './components/Layout';
 import { HomePage } from './pages/HomePage';
 import { AboutPage } from './pages/AboutPage';
@@ -15,8 +15,10 @@ export function App() {
         <Routes>
           <Route path="/" element={<HomePage />} />
           <Route path="/about" element={<AboutPage />} />
-          <Route path="/storage-solutions" element={<StorageSolutionsPage />} />
-          <Route path="/facilities" element={<FacilitiesPage />} />
+          <Route path="/products" element={<StorageSolutionsPage />} />
+          <Route path="/storage-solutions" element={<Navigate to="/products" replace />} />
+          <Route path="/distribution" element={<FacilitiesPage />} />
+          <Route path="/facilities" element={<Navigate to="/distribution" replace />} />
           <Route path="/quality-standards" element={<QualityStandardsPage />} />
           <Route path="/contact" element={<ContactPage />} />
           <Route path="*" element={<NotFoundPage />} />

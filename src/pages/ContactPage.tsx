@@ -13,7 +13,7 @@ import { SeoHead } from '../components/SeoHead';
 import { PageHero } from '../components/PageHero';
 import { Reveal } from '../components/Reveal';
 import { siteConfig } from '../config/site';
-import { productCategoryOptions, storageRequirementOptions } from '../data/content';
+import { enquiryTypeOptions, productCategoryOptions } from '../data/content';
 import { buildEnquirySummaryText, buildWhatsAppUrl } from '../utils/whatsapp';
 
 interface FormValues {
@@ -21,7 +21,7 @@ interface FormValues {
   companyName: string;
   email: string;
   phone: string;
-  storageRequirement: string;
+  enquiryType: string;
   productCategory: string;
   estimatedQuantity: string;
   message: string;
@@ -41,8 +41,8 @@ const initialValues: FormValues = {
   companyName: '',
   email: '',
   phone: '',
-  storageRequirement: 'Dry Food Storage',
-  productCategory: 'Rice',
+  enquiryType: 'Wholesale Distribution',
+  productCategory: 'Dates',
   estimatedQuantity: '',
   message: '',
 };
@@ -55,7 +55,7 @@ export function ContactPage() {
 
   useEffect(() => {
     const categoryParam = searchParams.get('category');
-    const reqParam = searchParams.get('requirement');
+    const typeParam = searchParams.get('type') || searchParams.get('requirement');
 
     setValues((prev) => ({
       ...prev,
@@ -64,13 +64,11 @@ export function ContactPage() {
         productCategoryOptions.includes(categoryParam as (typeof productCategoryOptions)[number])
           ? categoryParam
           : prev.productCategory,
-      storageRequirement:
-        reqParam &&
-        storageRequirementOptions.includes(
-          reqParam as (typeof storageRequirementOptions)[number]
-        )
-          ? reqParam
-          : prev.storageRequirement,
+      enquiryType:
+        typeParam &&
+        enquiryTypeOptions.includes(typeParam as (typeof enquiryTypeOptions)[number])
+          ? typeParam
+          : prev.enquiryType,
     }));
   }, [searchParams]);
 
@@ -92,14 +90,15 @@ export function ContactPage() {
     } else if (data.phone.replace(/[^\d+]/g, '').length < 7) {
       next.phone = 'Please enter a valid phone number.';
     }
-    if (!data.storageRequirement) {
-      next.storageRequirement = 'Please select a storage requirement.';
+    if (!data.enquiryType) {
+      next.enquiryType = 'Please select an enquiry type.';
     }
     if (!data.productCategory) {
       next.productCategory = 'Please select a product category.';
     }
     if (!data.message.trim() || data.message.trim().length < 10) {
-      next.message = 'Please share a brief description of your requirement (at least 10 characters).';
+      next.message =
+        'Please share a brief description of your wholesale enquiry (at least 10 characters).';
     }
     return next;
   }
@@ -133,7 +132,6 @@ export function ContactPage() {
 
     const summary = buildEnquirySummaryText(values);
 
-    // If a live backend endpoint is configured in src/config/site.ts, submit to it directly.
     if (siteConfig.formEndpoint) {
       setStatus({ state: 'submitting' });
       try {
@@ -153,7 +151,7 @@ export function ContactPage() {
         setStatus({
           state: 'sent',
           message:
-            'Thank you. Your food storage enquiry has been submitted to Warda Al Ard Trading LLC.',
+            'Thank you. Your wholesale enquiry has been submitted to Warda Al Ard Trading LLC.',
         });
         setValues(initialValues);
       } catch {
@@ -171,7 +169,7 @@ export function ContactPage() {
     setStatus({
       state: 'handoff',
       message:
-        'Your enquiry details have been validated, however online form delivery is not yet connected to a live backend server. No message has been transmitted automatically — please send your pre-filled enquiry directly via WhatsApp or Email below.',
+        'Your enquiry details have been validated, however online form delivery is not yet connected to a live backend server. No message has been transmitted automatically — please send your pre-filled RFQ directly via WhatsApp or Email below.',
       summary,
     });
   }
@@ -184,30 +182,30 @@ export function ContactPage() {
   return (
     <>
       <SeoHead
-        title="Contact Us | Food Storage Enquiries UAE"
-        description="Contact Warda Al Ard Trading LLC to discuss dry food storage, warehousing availability, and commercial food storage enquiries in the United Arab Emirates."
+        title="Contact Us | Wholesale Foodstuff RFQ UAE"
+        description="Contact Warda Al Ard Trading LLC to request wholesale quotes for bulk dates, tomato paste, pasta, meat, and essential food commodities in the United Arab Emirates."
         path="/contact"
       />
 
       <PageHero
         eyebrow="Contact Us"
-        title="Discuss Your Food Storage Requirements"
-        description="Reach out to Warda Al Ard Trading LLC to share your commodity type, estimated storage volume, and preferred warehousing schedule."
+        title="Request a Wholesale Quotation"
+        description="Share your required product category, estimated carton or pallet quantity, and delivery destination in the UAE or export region."
         image="/images/about-corporate.jpg"
-        imageAlt="Modern food warehousing facility exterior (illustrative image)"
+        imageAlt="Modern commercial food distribution hub exterior (illustrative image)"
       />
 
       <section className="bg-[#F7F5EE] py-16 lg:py-24">
         <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
           <div className="grid gap-10 lg:grid-cols-12 lg:gap-12">
-            {/* Enquiry Form */}
+            {/* RFQ Form */}
             <Reveal className="lg:col-span-7">
               <div className="rounded-sm border border-[#173F32]/12 bg-white p-7 shadow-[0_12px_36px_rgba(23,63,50,0.05)] sm:p-10">
                 <span className="text-[0.7rem] font-semibold uppercase tracking-[0.22em] text-[#61966A]">
-                  Storage Enquiry Form
+                  Wholesale Enquiry Form
                 </span>
                 <h2 className="mt-2 font-serif text-3xl font-semibold text-[#173F32]">
-                  Send a Commercial Enquiry
+                  Send a Trade RFQ
                 </h2>
                 <p className="mt-2 text-sm text-[#525B58]">
                   Fields marked with <span className="text-[#9D7F47]">*</span> are required.
@@ -296,16 +294,16 @@ export function ContactPage() {
 
                   <div className="grid gap-5 sm:grid-cols-2">
                     <div>
-                      <label htmlFor="storageRequirement" className="block text-xs font-semibold uppercase tracking-[0.1em] text-[#173F32]">
-                        Storage Requirement <span className="text-[#9D7F47]">*</span>
+                      <label htmlFor="enquiryType" className="block text-xs font-semibold uppercase tracking-[0.1em] text-[#173F32]">
+                        Enquiry Type <span className="text-[#9D7F47]">*</span>
                       </label>
                       <select
-                        id="storageRequirement"
-                        value={values.storageRequirement}
-                        onChange={(e) => handleChange('storageRequirement', e.target.value)}
-                        className={inputClasses(errors.storageRequirement)}
+                        id="enquiryType"
+                        value={values.enquiryType}
+                        onChange={(e) => handleChange('enquiryType', e.target.value)}
+                        className={inputClasses(errors.enquiryType)}
                       >
-                        {storageRequirementOptions.map((opt) => (
+                        {enquiryTypeOptions.map((opt) => (
                           <option key={opt} value={opt}>
                             {opt}
                           </option>
@@ -334,14 +332,14 @@ export function ContactPage() {
 
                   <div>
                     <label htmlFor="estimatedQuantity" className="block text-xs font-semibold uppercase tracking-[0.1em] text-[#173F32]">
-                      Estimated Storage Quantity
+                      Estimated Order Quantity
                     </label>
                     <input
                       id="estimatedQuantity"
                       type="text"
                       value={values.estimatedQuantity}
                       onChange={(e) => handleChange('estimatedQuantity', e.target.value)}
-                      placeholder="e.g. Number of pallets, bags, cartons, or approximate tonnage"
+                      placeholder="e.g. Cartons, pallets, 5 kg boxes, tons, or 20ft/40ft container"
                       className={inputClasses()}
                     />
                   </div>
@@ -355,7 +353,7 @@ export function ContactPage() {
                       rows={5}
                       value={values.message}
                       onChange={(e) => handleChange('message', e.target.value)}
-                      placeholder="Share details such as packaging type, expected storage duration, and any special handling considerations..."
+                      placeholder="Share details such as preferred brand, pack size (e.g., 5 kg dates, 400 g/800 g paste, 500 g/1 kg pasta), delivery location, and timeline..."
                       className={inputClasses(errors.message)}
                       aria-invalid={Boolean(errors.message)}
                     />
@@ -364,7 +362,6 @@ export function ContactPage() {
                     )}
                   </div>
 
-                  {/* Status Feedback */}
                   {status.state === 'error' && (
                     <div
                       role="alert"
@@ -413,7 +410,7 @@ export function ContactPage() {
                         </a>
                         <a
                           href={`mailto:${siteConfig.email}?subject=${encodeURIComponent(
-                            `Food Storage Enquiry — ${values.productCategory} (${values.companyName})`
+                            `Wholesale RFQ — ${values.productCategory} (${values.companyName})`
                           )}&body=${encodeURIComponent(status.summary)}`}
                           className="inline-flex items-center justify-center gap-2 rounded-sm border border-[#173F32]/25 bg-white px-4 py-2.5 text-xs font-semibold uppercase tracking-[0.12em] text-[#173F32] transition-colors hover:bg-[#EBF2EC]"
                         >
@@ -431,7 +428,7 @@ export function ContactPage() {
                       className="inline-flex w-full items-center justify-center gap-2.5 rounded-sm bg-[#173F32] px-7 py-4 text-xs font-semibold uppercase tracking-[0.16em] text-[#F7F5EE] transition-all hover:bg-[#102D24] disabled:cursor-not-allowed disabled:opacity-70 sm:w-auto"
                     >
                       <Send className="h-4 w-4 text-[#C5A56A]" />
-                      {status.state === 'submitting' ? 'Submitting...' : 'Submit Enquiry'}
+                      {status.state === 'submitting' ? 'Submitting...' : 'Submit RFQ'}
                     </button>
                   </div>
                 </form>
@@ -445,7 +442,7 @@ export function ContactPage() {
                   Direct Contact
                 </span>
                 <h2 className="mt-2 font-serif text-3xl font-semibold text-white">
-                  Connect With Our Team
+                  Connect With Sales
                 </h2>
                 <p className="mt-3 text-sm leading-relaxed text-[#F7F5EE]/78">
                   Placeholder contact details are shown below until confirmed company contact
@@ -514,7 +511,6 @@ export function ContactPage() {
                 </a>
               </div>
 
-              {/* Google Maps Embed Placeholder */}
               <div className="overflow-hidden rounded-sm border border-[#173F32]/12 bg-white shadow-sm">
                 {siteConfig.googleMapsEmbedUrl ? (
                   <iframe

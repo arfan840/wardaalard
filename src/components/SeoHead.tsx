@@ -62,7 +62,7 @@ export function SeoHead({
       '@context': 'https://schema.org',
       '@type': 'Organization',
       name: siteConfig.companyName,
-      description: `${siteConfig.tagline} Professional food storage and warehousing solutions in the United Arab Emirates.`,
+      description: `${siteConfig.tagline} Wholesale foodstuff trading and distribution in the United Arab Emirates.`,
       url: siteConfig.domain,
       areaServed: {
         '@type': 'Country',

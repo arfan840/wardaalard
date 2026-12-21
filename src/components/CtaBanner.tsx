@@ -9,9 +9,9 @@ interface CtaBannerProps {
 }
 
 export function CtaBanner({
-  headline = 'Looking for Reliable Food Storage Solutions?',
-  description = 'Connect with Warda Al Ard Trading LLC to discuss your food storage requirements.',
-  buttonLabel = 'Contact Us',
+  headline = 'Looking for a Reliable Wholesale Food Distributor?',
+  description = 'Connect with Warda Al Ard Trading LLC to request product specifications, MOQ, and current supply availability.',
+  buttonLabel = 'Request a Quote',
 }: CtaBannerProps) {
   return (
     <section className="relative overflow-hidden bg-[#173F32] py-20 text-[#F7F5EE] lg:py-24">
@@ -23,7 +23,7 @@ export function CtaBanner({
         <div className="flex flex-col items-start justify-between gap-10 rounded-sm border border-[#C5A56A]/25 bg-[#102D24]/55 p-8 sm:p-12 lg:flex-row lg:items-center lg:p-14">
           <div className="max-w-2xl">
             <span className="text-[0.72rem] font-semibold uppercase tracking-[0.22em] text-[#DFC99A]">
-              Commercial Storage Enquiries
+              Wholesale &amp; Trade Enquiries
             </span>
             <h2 className="mt-3 font-serif text-3xl font-semibold leading-tight text-white sm:text-4xl lg:text-[2.75rem]">
               {headline}
