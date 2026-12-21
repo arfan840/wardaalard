@@ -1,0 +1,5 @@
+User-agent: *
+Allow: /
+
+# Update domain once production URL is confirmed
+Sitemap: https://wardaalard.ae/sitemap.xml
