@@ -1,6 +1,7 @@
 /**
  * Centralized site configuration for Warda Al Ard Trading LLC.
- * Update placeholder values here with confirmed company details before publishing.
+ * Verified phone numbers, WhatsApp, and email addresses are configured below.
+ * Update officeAddress, domain, googleMapsEmbedUrl, and formEndpoint when ready.
  */
 export const siteConfig = {
   companyName: 'Warda Al Ard Trading LLC',
@@ -10,14 +11,20 @@ export const siteConfig = {
   country: 'United Arab Emirates',
   domain: 'https://wardaalard.ae', // Replace with confirmed production domain
 
-  // Contact placeholders — update with verified details
-  phoneDisplay: '+971 XX XXX XXXX',
-  phoneHref: '+971000000000',
-  email: 'info@wardaalard.ae', // Placeholder business email
-  whatsappNumber: '971500000000', // Digits only, international format without '+' — replace with live WhatsApp number
+  // Verified business contact details
+  phoneDisplay: '+971 56 131 1748',
+  phoneHref: '+971561311748',
+  phones: [
+    { display: '+971 56 131 1748', href: '+971561311748' },
+    { display: '+971 55 206 9679', href: '+971552069679' },
+  ],
+  email: 'mubgafco1@gmail.com',
+  secondaryEmail: 'mubarakahmed01977@gmail.com',
+  emails: ['mubgafco1@gmail.com', 'mubarakahmed01977@gmail.com'],
+  whatsappNumber: '971561311748', // Primary WhatsApp number (international format, digits only)
   whatsappDefaultMessage:
     'Hello Warda Al Ard Trading LLC, I would like to enquire about wholesale foodstuff distribution, available products, and bulk supply terms. Please share more information.',
-  whatsappConfigured: false, // Set to true once the real WhatsApp number is entered
+  whatsappConfigured: true,
 
   officeAddress: {
     line1: 'Office / Warehouse Address Placeholder',

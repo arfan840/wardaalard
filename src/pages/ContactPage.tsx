@@ -409,7 +409,9 @@ export function ContactPage() {
                           Send via WhatsApp
                         </a>
                         <a
-                          href={`mailto:${siteConfig.email}?subject=${encodeURIComponent(
+                          href={`mailto:${siteConfig.email}?cc=${encodeURIComponent(
+                            siteConfig.secondaryEmail
+                          )}&subject=${encodeURIComponent(
                             `Wholesale RFQ — ${values.productCategory} (${values.companyName})`
                           )}&body=${encodeURIComponent(status.summary)}`}
                           className="inline-flex items-center justify-center gap-2 rounded-sm border border-[#173F32]/25 bg-white px-4 py-2.5 text-xs font-semibold uppercase tracking-[0.12em] text-[#173F32] transition-colors hover:bg-[#EBF2EC]"
@@ -445,8 +447,8 @@ export function ContactPage() {
                   Connect With Sales
                 </h2>
                 <p className="mt-3 text-sm leading-relaxed text-[#F7F5EE]/78">
-                  Placeholder contact details are shown below until confirmed company contact
-                  channels are updated in the site configuration.
+                  Reach our sales team directly by phone, email, or WhatsApp for wholesale
+                  availability, product specifications, and quotations.
                 </p>
 
                 <ul className="mt-7 space-y-5 text-sm">
@@ -456,11 +458,19 @@ export function ContactPage() {
                     </span>
                     <div>
                       <p className="text-[0.68rem] uppercase tracking-[0.16em] text-[#DFC99A]">
-                        Contact Number
+                        Contact Numbers
                       </p>
-                      <p className="mt-0.5 font-medium text-white">
-                        {siteConfig.phoneDisplay}
-                      </p>
+                      <div className="mt-0.5 flex flex-col gap-1">
+                        {siteConfig.phones.map((p) => (
+                          <a
+                            key={p.href}
+                            href={`tel:${p.href}`}
+                            className="font-medium text-white transition-colors hover:text-[#DFC99A]"
+                          >
+                            {p.display}
+                          </a>
+                        ))}
+                      </div>
                     </div>
                   </li>
 
@@ -470,14 +480,19 @@ export function ContactPage() {
                     </span>
                     <div>
                       <p className="text-[0.68rem] uppercase tracking-[0.16em] text-[#DFC99A]">
-                        Business Email
+                        Business Emails
                       </p>
-                      <a
-                        href={`mailto:${siteConfig.email}`}
-                        className="mt-0.5 block font-medium text-white hover:text-[#DFC99A]"
-                      >
-                        {siteConfig.email}
-                      </a>
+                      <div className="mt-0.5 flex flex-col gap-1">
+                        {siteConfig.emails.map((addr) => (
+                          <a
+                            key={addr}
+                            href={`mailto:${addr}`}
+                            className="break-all font-medium text-white transition-colors hover:text-[#DFC99A]"
+                          >
+                            {addr}
+                          </a>
+                        ))}
+                      </div>
                     </div>
                   </li>
 

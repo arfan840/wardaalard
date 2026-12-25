@@ -103,18 +103,33 @@ export function Footer() {
                   {siteConfig.officeAddress.city}
                 </span>
               </li>
-              <li className="flex items-center gap-3">
-                <Phone className="h-4 w-4 shrink-0 text-[#C5A56A]" />
-                <span>{siteConfig.phoneDisplay}</span>
+              <li className="flex items-start gap-3">
+                <Phone className="mt-0.5 h-4 w-4 shrink-0 text-[#C5A56A]" />
+                <div className="flex flex-col gap-1">
+                  {siteConfig.phones.map((p) => (
+                    <a
+                      key={p.href}
+                      href={`tel:${p.href}`}
+                      className="transition-colors hover:text-[#DFC99A]"
+                    >
+                      {p.display}
+                    </a>
+                  ))}
+                </div>
               </li>
-              <li className="flex items-center gap-3">
-                <Mail className="h-4 w-4 shrink-0 text-[#C5A56A]" />
-                <a
-                  href={`mailto:${siteConfig.email}`}
-                  className="transition-colors hover:text-[#DFC99A]"
-                >
-                  {siteConfig.email}
-                </a>
+              <li className="flex items-start gap-3">
+                <Mail className="mt-0.5 h-4 w-4 shrink-0 text-[#C5A56A]" />
+                <div className="flex flex-col gap-1">
+                  {siteConfig.emails.map((addr) => (
+                    <a
+                      key={addr}
+                      href={`mailto:${addr}`}
+                      className="break-all transition-colors hover:text-[#DFC99A]"
+                    >
+                      {addr}
+                    </a>
+                  ))}
+                </div>
               </li>
             </ul>
 
