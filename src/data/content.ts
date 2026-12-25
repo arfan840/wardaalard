@@ -1,10 +1,18 @@
 export type HandlingType = 'Ambient / Dry Goods' | 'Chilled / Frozen Enquiry';
 
+export type ProductGroup =
+  | 'Featured'
+  | 'Grains & Pulses'
+  | 'Nuts, Seeds & Resin'
+  | 'Poultry, Meat & Dairy'
+  | 'Pantry & Beverages';
+
 export interface ProductCategory {
   id: string;
   slug: string;
   title: string;
   shortTitle: string;
+  group: ProductGroup;
   featured: boolean;
   isRealMedia: boolean;
   handlingType: HandlingType;
@@ -28,6 +36,15 @@ export const navLinks = [
   { label: 'Contact Us', to: '/contact' },
 ] as const;
 
+export const productGroupFilters: ('All' | ProductGroup)[] = [
+  'All',
+  'Featured',
+  'Grains & Pulses',
+  'Nuts, Seeds & Resin',
+  'Poultry, Meat & Dairy',
+  'Pantry & Beverages',
+];
+
 export const productCategories: ProductCategory[] = [
   // --- FEATURED CORE PRODUCTS (Backed by real client media in pics/) ---
   {
@@ -35,6 +52,7 @@ export const productCategories: ProductCategory[] = [
     slug: 'dates',
     title: 'Bulk & Emirati Dates',
     shortTitle: 'Dates',
+    group: 'Featured',
     featured: true,
     isRealMedia: true,
     handlingType: 'Ambient / Dry Goods',
@@ -67,6 +85,16 @@ export const productCategories: ProductCategory[] = [
         alt: 'Open red 5 kg bulk carton of dark dates',
         caption: 'Loose-packed 5 kg bulk carton format',
       },
+      {
+        src: '/images/prod-dates-top.jpg',
+        alt: 'Overhead view of glossy whole dates packed inside poly-lined carton',
+        caption: 'Overhead inspection of bulk carton packing',
+      },
+      {
+        src: '/images/prod-dates-closeup.jpg',
+        alt: 'Close-up of uniform dark glossy dates packed in tight rows',
+        caption: 'Close-up quality grading of row-packed dates',
+      },
     ],
     enquiryOption: 'Dates',
     enquiryTypeOption: 'Wholesale Distribution',
@@ -76,6 +104,7 @@ export const productCategories: ProductCategory[] = [
     slug: 'tomato-paste',
     title: 'Tomato Paste',
     shortTitle: 'Tomato Paste',
+    group: 'Featured',
     featured: true,
     isRealMedia: true,
     handlingType: 'Ambient / Dry Goods',
@@ -100,6 +129,7 @@ export const productCategories: ProductCategory[] = [
     slug: 'pasta-spaghetti',
     title: 'Pasta & Spaghetti',
     shortTitle: 'Pasta & Spaghetti',
+    group: 'Featured',
     featured: true,
     isRealMedia: true,
     handlingType: 'Ambient / Dry Goods',
@@ -123,6 +153,11 @@ export const productCategories: ProductCategory[] = [
         caption: '500 g Penne Rigate with clear batch & best-before date',
       },
       {
+        src: '/images/prod-pasta-spec.jpg',
+        alt: 'Arbella Spaghetti 500 g nutrition and batch labeling back view',
+        caption: 'Nutrition & batch-date labeling on 500 g spaghetti pack',
+      },
+      {
         src: '/images/prod-pasta-uae.jpg',
         alt: 'UAE-made Angelina Pasta Bella spaghetti packs arranged inside wholesale box',
         caption: 'UAE-produced spaghetti in shelf-ready wholesale cartons',
@@ -136,6 +171,7 @@ export const productCategories: ProductCategory[] = [
     slug: 'meat',
     title: 'Meat Supply',
     shortTitle: 'Meat',
+    group: 'Featured',
     featured: true,
     isRealMedia: false,
     handlingType: 'Chilled / Frozen Enquiry',
@@ -152,16 +188,287 @@ export const productCategories: ProductCategory[] = [
     ],
     image: '/images/cat-meat.jpg',
     imageAlt: 'Clean commercial refrigerated room holding wholesale meat cartons (illustrative image)',
+    galleryImages: [
+      {
+        src: '/images/prod-meat-ref.jpg',
+        alt: 'Supplier reference banner showing wholesale chilled hanging meat carcasses',
+        caption: 'Supplier reference imagery — wholesale carcass trade enquiry',
+      },
+    ],
     enquiryOption: 'Meat',
     enquiryTypeOption: 'Bulk Commodity Supply',
   },
 
-  // --- ADDITIONAL ESSENTIAL COMMODITY RANGE (Wholesale Enquiry Portfolio) ---
+  // --- NEWLY ADDED PRODUCTS: NUTS, SEEDS & NATURAL RESIN ---
+  {
+    id: 'frankincense',
+    slug: 'frankincense',
+    title: 'Frankincense (Luban)',
+    shortTitle: 'Frankincense',
+    group: 'Nuts, Seeds & Resin',
+    featured: false,
+    isRealMedia: false,
+    handlingType: 'Ambient / Dry Goods',
+    packFormats: 'Bulk sacks & graded export cartons',
+    summary:
+      'Wholesale natural frankincense (Luban) resin enquiries in graded bulk sacks for regional trade and commercial buyers.',
+    detailedDescription:
+      'Natural frankincense (Luban) is a sought-after aromatic resin traded widely across the UAE, GCC, and international markets. Contact us to confirm available grades, resin color/origin, packaging weights, and bulk trade pricing.',
+    highlights: [
+      'Natural amber & pale tear-shaped resin grades',
+      'Dry, clean, odor-protected bulk sack storage',
+      'Commercial carton and sack export enquiries',
+      'Origins, grades & MOQ confirmed upon request',
+    ],
+    image: '/images/cat-frankincense.jpg',
+    imageAlt: 'Natural golden-cream frankincense Luban resin tears in bulk woven sacks (illustrative image)',
+    enquiryOption: 'Frankincense',
+    enquiryTypeOption: 'Bulk Commodity Supply',
+  },
+  {
+    id: 'cashew',
+    slug: 'cashew',
+    title: 'Cashew Nuts',
+    shortTitle: 'Cashew',
+    group: 'Nuts, Seeds & Resin',
+    featured: false,
+    isRealMedia: false,
+    handlingType: 'Ambient / Dry Goods',
+    packFormats: 'Vacuum pouches & export cartons',
+    summary:
+      'Wholesale raw and graded cashew nut enquiries packaged for freshness and commercial B2B distribution.',
+    detailedDescription:
+      'Whole cashew kernels require sealed, moisture-resistant packaging and cool, shaded indoor handling. Reach out with your preferred kernel grade, carton volume, and destination to check availability.',
+    highlights: [
+      'Sealed food-grade vacuum pouches & export cartons',
+      'Shaded indoor handling away from direct heat',
+      'Suitable for roasters, repackers & wholesale trade',
+      'Kernel grades, origins & MOQ confirmed on request',
+    ],
+    image: '/images/cat-cashew.jpg',
+    imageAlt: 'Raw whole cashew nuts in open lined export carton and vacuum pouch (illustrative image)',
+    enquiryOption: 'Cashew',
+    enquiryTypeOption: 'Bulk Commodity Supply',
+  },
+  {
+    id: 'sesame',
+    slug: 'sesame',
+    title: 'Sesame Seeds',
+    shortTitle: 'Sesame',
+    group: 'Nuts, Seeds & Resin',
+    featured: false,
+    isRealMedia: false,
+    handlingType: 'Ambient / Dry Goods',
+    packFormats: 'Bulk woven sacks & pallet loads',
+    summary:
+      'Wholesale natural white and golden sesame seed enquiries for bakeries, oil mills, and commodity traders.',
+    detailedDescription:
+      'Sesame seeds are supplied in clean, dry bulk sacks suited to commercial food manufacturing, tahini production, bakery distribution, and export trade. Verify current specs and bag weights upon enquiry.',
+    highlights: [
+      'Clean food-grade woven bulk sacks',
+      'Dry elevated pallet storage before dispatch',
+      'Suitable for bakeries, processors & exporters',
+      'Current origins, purity specs & pricing on request',
+    ],
+    image: '/images/cat-sesame.jpg',
+    imageAlt: 'Pale cream natural sesame seeds in open bulk woven sack (illustrative image)',
+    enquiryOption: 'Sesame',
+    enquiryTypeOption: 'Bulk Commodity Supply',
+  },
+
+  // --- NEWLY ADDED PRODUCTS: GRAINS & PULSES ---
+  {
+    id: 'oats',
+    slug: 'oats',
+    title: 'Oats',
+    shortTitle: 'Oats',
+    group: 'Grains & Pulses',
+    featured: false,
+    isRealMedia: false,
+    handlingType: 'Ambient / Dry Goods',
+    packFormats: 'Bulk sacks & commercial trade bags',
+    summary:
+      'Wholesale rolled and whole oats enquiries for food manufacturers, repackers, and retail distribution.',
+    detailedDescription:
+      'We welcome commercial enquiries for bulk oats stored cleanly in dry indoor warehousing to protect grain texture and packaging integrity during transit.',
+    highlights: [
+      'Dry, odor-free indoor warehouse storage',
+      'Stable palletized bulk sack arrangements',
+      'Suitable for repackaging, hospitality & trade',
+      'Pack formats & stock availability confirmed directly',
+    ],
+    image: '/images/cat-oats.jpg',
+    imageAlt: 'Golden-cream whole rolled oats in open bulk woven sack (illustrative image)',
+    enquiryOption: 'Oats',
+    enquiryTypeOption: 'Bulk Commodity Supply',
+  },
+  {
+    id: 'corn',
+    slug: 'corn',
+    title: 'Corn (Maize)',
+    shortTitle: 'Corn',
+    group: 'Grains & Pulses',
+    featured: false,
+    isRealMedia: false,
+    handlingType: 'Ambient / Dry Goods',
+    packFormats: 'Bulk sacks & container-load enquiries',
+    summary:
+      'Wholesale dried golden corn kernels (maize) enquiries for food trading, processing, and regional distribution.',
+    detailedDescription:
+      'Dried yellow corn kernels are handled in clean bulk polypropylene and burlap sacks on elevated pallets. Contact our team to discuss tonnage, grade specs, and delivery timelines.',
+    highlights: [
+      'Uniform dried golden kernels in bulk sacks',
+      'Elevated dry pallet storage prior to dispatch',
+      'Suited to wholesale, milling & export enquiries',
+      'Origins, moisture specs & MOQ verified per order',
+    ],
+    image: '/images/cat-corn.jpg',
+    imageAlt: 'Dried golden yellow whole corn kernels in open bulk grain sack (illustrative image)',
+    enquiryOption: 'Corn',
+    enquiryTypeOption: 'Bulk Commodity Supply',
+  },
+  {
+    id: 'chickpeas',
+    slug: 'chickpeas',
+    title: 'Chickpeas',
+    shortTitle: 'Chickpeas',
+    group: 'Grains & Pulses',
+    featured: false,
+    isRealMedia: false,
+    handlingType: 'Ambient / Dry Goods',
+    packFormats: 'Bulk woven sacks & trade bags',
+    summary:
+      'Wholesale dried Kabuli chickpeas enquiries for foodservice kitchens, supermarkets, and regional wholesalers.',
+    detailedDescription:
+      'Chickpeas are an essential staple across Middle Eastern and international cuisines. We coordinate bulk sack and palletized enquiries with transparent grading and batch-date details.',
+    highlights: [
+      'Clean bulk woven sacks for wholesale buyers',
+      'Protected from dampness and direct sunlight',
+      'Consistent stacking for safe loading & unloading',
+      'Available sizes/calibers & pricing confirmed on request',
+    ],
+    image: '/images/cat-chickpeas.jpg',
+    imageAlt: 'Uniform creamy beige Kabuli chickpeas in open bulk burlap sack (illustrative image)',
+    enquiryOption: 'Chickpeas',
+    enquiryTypeOption: 'Bulk Commodity Supply',
+  },
+  {
+    id: 'soybean',
+    slug: 'soybean',
+    title: 'Soybean',
+    shortTitle: 'Soybean',
+    group: 'Grains & Pulses',
+    featured: false,
+    isRealMedia: false,
+    handlingType: 'Ambient / Dry Goods',
+    packFormats: 'Bulk sacks & commercial loads',
+    summary:
+      'Wholesale dried golden soybean enquiries supporting commercial food processors, traders, and export buyers.',
+    detailedDescription:
+      'Our soybean enquiries focus on clean, dry bulk sack supply suited to regional wholesale and trade partners. Share your required volume and specification sheet for a direct quotation.',
+    highlights: [
+      'Smooth pale golden dried beans in bulk sacks',
+      'Clean, well-organized dry commodity bays',
+      'Supports palletized & container-scale enquiries',
+      'Active specs & availability verified directly',
+    ],
+    image: '/images/cat-soybean.jpg',
+    imageAlt: 'Golden dried soybeans inside open bulk woven sack on warehouse pallet (illustrative image)',
+    enquiryOption: 'Soybean',
+    enquiryTypeOption: 'Bulk Commodity Supply',
+  },
+  {
+    id: 'lentils',
+    slug: 'lentils',
+    title: 'Lentils',
+    shortTitle: 'Lentils',
+    group: 'Grains & Pulses',
+    featured: false,
+    isRealMedia: false,
+    handlingType: 'Ambient / Dry Goods',
+    packFormats: 'Red & green varieties · Bulk sacks',
+    summary:
+      'Wholesale dried red split and green whole lentils enquiries for supermarkets, catering groups, and bulk trade.',
+    detailedDescription:
+      'Lentils are fast-moving pulses supplied in clean commercial sacks across red, green, and brown varieties. Contact our sales team to confirm current stock, bag weights, and wholesale terms.',
+    highlights: [
+      'Red split & green/brown whole lentil varieties',
+      'Neat bulk sacks stacked on hygienic pallets',
+      'Batch visibility for orderly rotation',
+      'Varieties, origins & MOQ confirmed upon enquiry',
+    ],
+    image: '/images/cat-lentils.jpg',
+    imageAlt: 'Open bulk sacks of red split lentils and green whole lentils inside dry warehouse (illustrative image)',
+    enquiryOption: 'Lentils',
+    enquiryTypeOption: 'Bulk Commodity Supply',
+  },
+
+  // --- POULTRY & DAIRY (INCLUDING MILK POWDER & FRESH) ---
+  {
+    id: 'chicken',
+    slug: 'chicken',
+    title: 'Chicken (Poultry)',
+    shortTitle: 'Chicken',
+    group: 'Poultry, Meat & Dairy',
+    featured: false,
+    isRealMedia: false,
+    handlingType: 'Chilled / Frozen Enquiry',
+    packFormats: 'Wholesale cartons · Chilled or frozen',
+    summary:
+      'Commercial wholesale chicken and poultry supply enquiries with verified chilled or frozen handling confirmed per order.',
+    detailedDescription:
+      'Wholesale poultry requires strict cold-chain management, sealed hygienic packaging, and verified Halal documentation. Reach out to confirm cut specifications, origins, frozen vs. chilled options, and available volumes.',
+    highlights: [
+      'Dedicated chilled or frozen logistics confirmed directly',
+      'Sealed food-grade wholesale poultry cartons',
+      'Strictly separated from ambient dry foodstock',
+      'Halal docs, origins & specifications verified per order',
+    ],
+    image: '/images/cat-chicken.jpg',
+    imageAlt: 'Spotless refrigerated poultry storage with sealed wholesale chicken cartons (illustrative image)',
+    enquiryOption: 'Chicken',
+    enquiryTypeOption: 'Bulk Commodity Supply',
+  },
+  {
+    id: 'dairy',
+    slug: 'milk-powder-and-fresh',
+    title: 'Milk (Powder & Fresh)',
+    shortTitle: 'Milk (Powder & Fresh)',
+    group: 'Poultry, Meat & Dairy',
+    featured: false,
+    isRealMedia: false,
+    handlingType: 'Chilled / Frozen Enquiry',
+    packFormats: '25 kg powder bags / tins · Fresh & UHT cartons',
+    summary:
+      'Wholesale milk enquiries clearly separating dry milk powder (bulk sacks & tins) from fresh/chilled and UHT milk.',
+    detailedDescription:
+      'We handle both dry milk powder (bulk 25 kg sacks or sealed commercial tins stored in ambient dry conditions) and fresh/chilled or UHT liquid milk enquiries. Please specify powder vs. fresh/UHT so our team confirms suitable storage, shelf life, and cold-chain options.',
+    highlights: [
+      'Bulk milk powder bags & tins (dry ambient handling)',
+      'Fresh/chilled milk (verified cold-chain enquiry)',
+      'Shelf-stable UHT milk carton wholesale options',
+      'Clear separation & specs confirmed on quotation',
+    ],
+    image: '/images/cat-milk-powder.jpg',
+    imageAlt: 'Wholesale milk powder sacks alongside sealed fresh milk cartons in clean facility (illustrative image)',
+    galleryImages: [
+      {
+        src: '/images/cat-dairy.jpg',
+        alt: 'Commercial chilled dairy crates and milk cartons in clean storage (illustrative image)',
+        caption: 'Chilled fresh milk & dairy crate handling (illustrative image)',
+      },
+    ],
+    enquiryOption: 'Milk (Powder & Fresh)',
+    enquiryTypeOption: 'Bulk Commodity Supply',
+  },
+
+  // --- PANTRY STAPLES & BEVERAGES ---
   {
     id: 'rice',
     slug: 'rice',
     title: 'Rice & Grains',
     shortTitle: 'Rice',
+    group: 'Grains & Pulses',
     featured: false,
     isRealMedia: false,
     handlingType: 'Ambient / Dry Goods',
@@ -186,6 +493,7 @@ export const productCategories: ProductCategory[] = [
     slug: 'flour',
     title: 'Flour',
     shortTitle: 'Flour',
+    group: 'Pantry & Beverages',
     featured: false,
     isRealMedia: false,
     handlingType: 'Ambient / Dry Goods',
@@ -210,6 +518,7 @@ export const productCategories: ProductCategory[] = [
     slug: 'sugar',
     title: 'Sugar',
     shortTitle: 'Sugar',
+    group: 'Pantry & Beverages',
     featured: false,
     isRealMedia: false,
     handlingType: 'Ambient / Dry Goods',
@@ -234,6 +543,7 @@ export const productCategories: ProductCategory[] = [
     slug: 'cooking-oil',
     title: 'Cooking Oil',
     shortTitle: 'Cooking Oil',
+    group: 'Pantry & Beverages',
     featured: false,
     isRealMedia: false,
     handlingType: 'Ambient / Dry Goods',
@@ -254,34 +564,11 @@ export const productCategories: ProductCategory[] = [
     enquiryTypeOption: 'Bulk Commodity Supply',
   },
   {
-    id: 'dairy',
-    slug: 'milk-and-dairy',
-    title: 'Milk & Dairy',
-    shortTitle: 'Milk & Dairy',
-    featured: false,
-    isRealMedia: false,
-    handlingType: 'Chilled / Frozen Enquiry',
-    packFormats: 'UHT ambient & chilled trade enquiries',
-    summary:
-      'Commercial enquiries for milk and dairy products clearly separating ambient UHT from chilled requirements.',
-    detailedDescription:
-      'Share whether your requirement is shelf-stable UHT milk or chilled dairy products so our team can confirm suitable handling, availability, and delivery terms accurately.',
-    highlights: [
-      'Clear separation between UHT ambient and chilled stock',
-      'Orderly carton and crate handling',
-      'Temperature-controlled capability confirmed per order',
-      'Trade supply terms discussed on enquiry',
-    ],
-    image: '/images/cat-dairy.jpg',
-    imageAlt: 'Commercial dairy crates and milk cartons in clean storage (illustrative image)',
-    enquiryOption: 'Milk & Dairy',
-    enquiryTypeOption: 'Bulk Commodity Supply',
-  },
-  {
     id: 'beverages',
     slug: 'non-alcoholic-beverages',
     title: 'Non-Alcoholic Beverages',
     shortTitle: 'Beverages',
+    group: 'Pantry & Beverages',
     featured: false,
     isRealMedia: false,
     handlingType: 'Ambient / Dry Goods',
@@ -328,7 +615,7 @@ export const whyChooseUs = [
   {
     title: 'Reliable Sourcing Network',
     description:
-      'We focus on sourcing fast-moving, dependable food staples suited to commercial buyers, retailers, and regional traders.',
+      'We focus on sourcing fast-moving, dependable food staples, grains, pulses, nuts, and natural commodities suited to commercial buyers.',
     icon: 'globe' as const,
   },
   {
@@ -404,7 +691,7 @@ export const qualityPillars = [
     points: [
       'Stable stack alignment and protective shrink-wrapping',
       'Visual condition check of outer cartons before loading',
-      'Dedicated handling care for glass jars and bagged staples',
+      'Dedicated handling care for glass jars, nuts & bagged pulses',
     ],
     icon: 'packageCheck' as const,
   },
@@ -413,8 +700,8 @@ export const qualityPillars = [
     description:
       'Shelf-stable dry goods and temperature-sensitive items require distinct storage conditions and transport planning.',
     points: [
-      'Ambient indoor protection for dates, pasta, paste, oil & grains',
-      'Strict separation from chilled or frozen meat and dairy enquiries',
+      'Ambient indoor protection for dates, pasta, paste, grains, pulses & resin',
+      'Strict separation from chilled/frozen meat, chicken & fresh milk enquiries',
       'Cold-chain capability verified directly before order commitment',
     ],
     icon: 'warehouse' as const,
@@ -424,7 +711,7 @@ export const qualityPillars = [
     description:
       'Honest product details—including origin, net weight, brand, and pack format—allow B2B buyers to evaluate items accurately.',
     points: [
-      'Clear communication of pack sizes (e.g., 5 kg cartons, 500 g / 1 kg packs)',
+      'Clear communication of pack sizes (5 kg cartons, 25 kg bags, 500 g / 1 kg)',
       'Confirmed product specs and availability upon quotation',
       'No unverified claims or invented certification seals',
     ],
@@ -456,11 +743,20 @@ export const productCategoryOptions = [
   'Tomato Paste',
   'Pasta & Spaghetti',
   'Meat',
+  'Chicken',
+  'Milk (Powder & Fresh)',
+  'Frankincense',
+  'Oats',
+  'Corn',
+  'Cashew',
+  'Chickpeas',
+  'Soybean',
+  'Sesame',
+  'Lentils',
   'Rice',
   'Flour',
   'Sugar',
   'Cooking Oil',
-  'Milk & Dairy',
   'Non-Alcoholic Beverages',
   'Mixed / Multiple Categories',
   'Other',

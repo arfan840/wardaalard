@@ -58,6 +58,30 @@ const realGallery = [
     caption: 'Actual product photo — UAE-made spaghetti packs inside master box.',
     alt: 'UAE-produced Angelina Pasta Bella spaghetti packs in wholesale box',
   },
+  {
+    src: '/images/prod-dates-top.jpg',
+    title: 'Overhead Carton Quality View',
+    caption: 'Actual product photo — bulk whole dates packed in poly-lined carton.',
+    alt: 'Overhead view of whole glossy dates packed in lined bulk carton',
+  },
+  {
+    src: '/images/prod-dates-closeup.jpg',
+    title: 'Row-Packed Dates Close-Up',
+    caption: 'Actual product photo — uniform dark dates aligned for wholesale presentation.',
+    alt: 'Close-up of uniform dark dates packed neatly in rows',
+  },
+  {
+    src: '/images/prod-pasta-spec.jpg',
+    title: 'Pasta Nutrition & Batch Labeling',
+    caption: 'Actual product photo — clear expiry and barcode marking on 500 g spaghetti.',
+    alt: 'Back panel of Arbella 500 g spaghetti pack with nutrition and batch info',
+  },
+  {
+    src: '/images/prod-meat-ref.jpg',
+    title: 'Wholesale Meat Reference Banner',
+    caption: 'Supplier reference visual — chilled carcass trade enquiry.',
+    alt: 'Wholesale chilled meat carcasses reference banner',
+  },
 ];
 
 export function FacilitiesPage() {

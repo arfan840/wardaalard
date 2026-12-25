@@ -370,17 +370,18 @@ export function HomePage() {
               </span>
             </div>
             <h2 className="font-serif text-3xl font-semibold text-[#173F32] sm:text-4xl lg:text-[2.75rem]">
-              Additional Essential Food Categories
+              Full Wholesale Commodity Range
             </h2>
             <p className="mt-4 text-base leading-relaxed text-[#525B58]">
-              Alongside our featured lines, commercial buyers may enquire about wholesale
-              sourcing and distribution across these core food commodities.
+              Alongside our featured lines, commercial buyers may enquire across natural
+              frankincense, poultry, milk (powder &amp; fresh), grains, pulses, nuts, seeds,
+              and everyday pantry staples.
             </p>
           </Reveal>
 
-          <div className="mt-12 grid gap-6 sm:grid-cols-2 lg:grid-cols-3">
+          <div className="mt-12 grid gap-6 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4">
             {additionalCommodities.map((cat, idx) => (
-              <Reveal key={cat.id} delay={idx * 55}>
+              <Reveal key={cat.id} delay={(idx % 4) * 50}>
                 <article className="group flex h-full flex-col overflow-hidden rounded-sm border border-[#173F32]/10 bg-[#F7F5EE]/45 transition-all duration-300 hover:border-[#C5A56A]/65 hover:bg-white hover:shadow-[0_14px_34px_rgba(23,63,50,0.08)]">
                   <div className="relative aspect-[4/3] overflow-hidden bg-[#ECE8DB]">
                     <img

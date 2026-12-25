@@ -68,7 +68,7 @@ export function Footer() {
               Product Categories
             </h3>
             <ul className="mt-5 space-y-2 text-sm">
-              {productCategories.slice(0, 7).map((cat) => (
+              {productCategories.slice(0, 8).map((cat) => (
                 <li key={cat.id}>
                   <Link
                     to={`/products#${cat.slug}`}
@@ -78,6 +78,14 @@ export function Footer() {
                   </Link>
                 </li>
               ))}
+              <li>
+                <Link
+                  to="/products"
+                  className="text-xs font-semibold uppercase tracking-[0.12em] text-[#DFC99A] hover:underline"
+                >
+                  View All {productCategories.length} Products →
+                </Link>
+              </li>
             </ul>
           </div>
 
